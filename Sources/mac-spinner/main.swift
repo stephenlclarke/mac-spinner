@@ -62,13 +62,19 @@ private func installStopSignalHandlers() -> [DispatchSourceSignal] {
     }
 }
 
+/// Holds the signal sources for the life of a spin-only process.
+@MainActor
+private enum StopSignals {
+    static let sources = installStopSignalHandlers()
+}
+
 /// Runs the animated or non-terminal waiting loop until a stop signal arrives.
 /// - Parameter message: Text shown beside the spinner or pending mark.
 /// - Returns: Never; the process exits from a registered signal handler.
+@MainActor
 private func spin(message: String) -> Never {
-    let stopSignalSources = installStopSignalHandlers()
-    // Retain the sources until this non-returning animation or wait loop ends.
-    defer { withExtendedLifetime(stopSignalSources) {} }
+    // Access the lazy global while entering spin-only mode.
+    withExtendedLifetime(StopSignals.sources) {}
 
     // In redirected output, print one status row and wait without terminal controls.
     guard isatty(STDOUT_FILENO) == 1 else {
@@ -95,6 +101,7 @@ private func spin(message: String) -> Never {
 
 /// Parses process arguments, dispatches the selected mode, and reports failures.
 /// - Returns: The exit status passed to `Darwin.exit`.
+@MainActor
 private func main() -> Int32 {
     // Parse once, then route validated configurations to the corresponding action.
     do {
