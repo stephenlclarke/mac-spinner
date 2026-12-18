@@ -1,8 +1,9 @@
 # mac-spinner
 
-<!-- markdownlint-disable MD033 -->
+<!-- markdownlint-disable MD013 MD033 -->
 <p>
   <img align="left" hspace="20" src="assets/mac-spinner-icon.png" width="147" alt="mac-spinner application icon" />
+  <a href="#install"><img alt="Platform: macOS 13+ · ARM64 and Intel" src="https://img.shields.io/badge/apple-macOS%2013%2B%20%C2%B7%20ARM64%20and%20Intel-lightgrey?logo=apple&amp;logoColor=white" /></a>
   <a href="https://github.com/stephenlclarke/mac-spinner/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/stephenlclarke/mac-spinner/actions/workflows/ci.yml/badge.svg?branch=main" /></a>
   <a href="https://github.com/stephenlclarke/mac-spinner/actions/workflows/codeql.yml"><img alt="CodeQL" src="https://github.com/stephenlclarke/mac-spinner/actions/workflows/codeql.yml/badge.svg?branch=main" /></a>
   <a href="https://github.com/stephenlclarke/mac-spinner/releases"><img alt="Release" src="https://img.shields.io/github/v/release/stephenlclarke/mac-spinner" /></a>
@@ -22,6 +23,7 @@
   <a href="https://sonarcloud.io/summary/new_code?id=stephenlclarke_mac-spinner"><img alt="Vulnerabilities" src="https://sonarcloud.io/api/project_badges/measure?project=stephenlclarke_mac-spinner&amp;metric=vulnerabilities" /></a>
   <a href="LICENSE"><img alt="License: MIT" src="assets/license-badge.svg" /></a>
 </p>
+<!-- markdownlint-enable MD013 -->
 <br clear="left" />
 <!-- markdownlint-enable MD033 -->
 
